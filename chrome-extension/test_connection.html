@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Backend Connection Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; }
+        .success { color: green; }
+        .error { color: red; }
+        .result { background: #f5f5f5; padding: 10px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>🔧 Backend Connection Test</h1>
+    
+    <div class="test-section">
+        <h3>Test 1: Health Check</h3>
+        <button onclick="testHealth()">Test /health</button>
+        <div id="health-result" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>Test 2: Product Search</h3>
+        <input type="text" id="productInput" placeholder="Enter product name..." value="iPhone 15">
+        <button onclick="testProducts()">Search Products</button>
+        <div id="products-result" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>Test 3: Chrome Extension API</h3>
+        <p>This tests if the extension can make the same API calls:</p>
+        <button onclick="testExtensionAPI()">Test Extension API Call</button>
+        <div id="extension-result" class="result"></div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8080';
+        
+        async function testHealth() {
+            const result = document.getElementById('health-result');
+            result.innerHTML = 'Testing...';
+            
+            try {
+                const response = await fetch(`${API_BASE}/health`);
+                const data = await response.json();
+                result.innerHTML = `<span class="success">✅ Success!</span><br>Response: ${JSON.stringify(data)}`;
+            } catch (error) {
+                result.innerHTML = `<span class="error">❌ Error:</span> ${error.message}`;
+            }
+        }
+        
+        async function testProducts() {
+            const productName = document.getElementById('productInput').value;
+            const result = document.getElementById('products-result');
+            result.innerHTML = 'Searching...';
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/products/${encodeURIComponent(productName)}`);
+                const data = await response.json();
+                
+                if (data.Products && data.Products.length > 0) {
+                    const summary = data.Products.map(p => `${p.Name} - $${p.Price} (${p.Engine})`).slice(0, 5);
+                    result.innerHTML = `<span class="success">✅ Found ${data.Products.length} products</span><br>
+                        First 5: ${summary.join('<br>')}`;
+                } else {
+                    result.innerHTML = '<span class="error">❌ No products found</span>';
+                }
+            } catch (error) {
+                result.innerHTML = `<span class="error">❌ Error:</span> ${error.message}`;
+            }
+        }
+        
+        async function testExtensionAPI() {
+            const result = document.getElementById('extension-result');
+            result.innerHTML = 'Testing extension-style API call...';
+            
+            try {
+                // Simulate exactly what the extension does
+                const productName = 'iPhone 15';
+                const response = await fetch(`${API_BASE}/api/products/${encodeURIComponent(productName)}`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                result.innerHTML = `<span class="success">✅ Extension API call successful!</span><br>
+                    Found ${data.Products ? data.Products.length : 0} products<br>
+                    Sample: ${data.Products ? data.Products[0].Name : 'None'}`;
+            } catch (error) {
+                result.innerHTML = `<span class="error">❌ Extension API call failed:</span> ${error.message}`;
+            }
+        }
+        
+        // Auto-run health check on page load
+        window.onload = function() {
+            testHealth();
+        };
+    </script>
+</body>
+</html>

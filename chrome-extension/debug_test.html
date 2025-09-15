@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Test - Field Names</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .debug-section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; }
+        .field-test { background: #f0f0f0; padding: 10px; margin: 5px 0; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Debug Test - Field Names</h1>
+    
+    <div class="debug-section">
+        <h3>Test API Response Structure</h3>
+        <button onclick="testFieldNames()">Test Field Names</button>
+        <div id="field-results"></div>
+    </div>
+
+    <script>
+        async function testFieldNames() {
+            const results = document.getElementById('field-results');
+            results.innerHTML = 'Testing...';
+            
+            try {
+                const response = await fetch('http://localhost:8080/api/products/iPhone%2015');
+                const data = await response.json();
+                
+                let html = '<h4>API Response Analysis:</h4>';
+                
+                // Check top-level structure
+                html += '<div class="field-test">';
+                html += '<strong>Top Level:</strong><br>';
+                html += `data type: ${typeof data}<br>`;
+                html += `data keys: ${Object.keys(data).join(', ')}<br>`;
+                
+                if (data.Products) {
+                    html += '<span class="success">✅ data.Products exists</span><br>';
+                    html += `data.Products type: ${typeof data.Products}<br>`;
+                    html += `data.Products length: ${data.Products.length}<br>`;
+                } else {
+                    html += '<span class="error">❌ data.Products does NOT exist</span><br>';
+                }
+                html += '</div>';
+                
+                // Check first product structure
+                if (data.Products && data.Products.length > 0) {
+                    const product = data.Products[0];
+                    html += '<div class="field-test">';
+                    html += '<strong>First Product Fields:</strong><br>';
+                    html += `product type: ${typeof product}<br>`;
+                    html += `product keys: ${Object.keys(product).join(', ')}<br>';
+                    
+                    // Test each expected field
+                    const expectedFields = ['Name', 'Price', 'Engine', 'URL'];
+                    expectedFields.forEach(field => {
+                        if (product[field] !== undefined) {
+                            html += `<span class="success">✅ product.${field}: ${product[field]}</span><br>`;
+                        } else {
+                            html += `<span class="error">❌ product.${field} is undefined</span><br>`;
+                        }
+                    });
+                    html += '</div>';
+                }
+                
+                // Show raw data
+                html += '<div class="field-test">';
+                html += '<strong>Raw Data (first 500 chars):</strong><br>';
+                html += '<pre>' + JSON.stringify(data, null, 2).substring(0, 500) + '...</pre>';
+                html += '</div>';
+                
+                results.innerHTML = html;
+                
+            } catch (error) {
+                results.innerHTML = `<span class="error">❌ Error: ${error.message}</span>`;
+            }
+        }
+    </script>
+</body>
+</html>

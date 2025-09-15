@@ -1,0 +1,31 @@
+# Git
+.git
+.gitignore
+
+# Documentation
+README.md
+*.md
+
+# Chrome extension (not needed for backend)
+chrome-extension/
+
+# Development files
+test_backend.sh
+create_icons.py
+QUICK_START.md
+DEPLOYMENT_SUMMARY.md
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp

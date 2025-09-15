@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Welcome to Price Comparison Tool</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            line-height: 1.6;
+            color: #333;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .feature {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        .step {
+            background: white;
+            border: 1px solid #e1e5e9;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        .step h3 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        .highlight {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>💰 Welcome to Price Comparison Tool!</h1>
+        <p>Your personal shopping assistant for finding the best deals</p>
+    </div>
+
+    <div class="feature">
+        <h2>🎯 What This Extension Does</h2>
+        <p>This Chrome extension helps you compare product prices across multiple e-commerce platforms including Google Shopping, Walmart, and eBay. It uses a smart caching system to provide fast results and save you money!</p>
+    </div>
+
+    <div class="feature">
+        <h2>🚀 How to Use</h2>
+        
+        <div class="step">
+            <h3>1. Click the Extension Icon</h3>
+            <p>Look for the 💰 icon in your Chrome toolbar (top-right corner). Click it to open the price comparison tool.</p>
+        </div>
+        
+        <div class="step">
+            <h3>2. Search for Products</h3>
+            <p>Type in the name of any product you want to compare prices for. You can search for anything from "laptop" to "running shoes".</p>
+        </div>
+        
+        <div class="step">
+            <h3>3. Compare Prices</h3>
+            <p>View prices from multiple stores side by side. The extension shows you the source store and direct links to each product.</p>
+        </div>
+        
+        <div class="step">
+            <h3>4. Find the Best Deal</h3>
+            <p>Click "View Product" to visit the store with the best price, or compare options across different retailers.</p>
+        </div>
+    </div>
+
+    <div class="highlight">
+        <h3>💡 Pro Tips</h3>
+        <ul>
+            <li><strong>Right-click on product names</strong> on any website and select "Compare Prices" for instant comparison</li>
+            <li><strong>Use specific product names</strong> for better results (e.g., "iPhone 15 Pro" instead of just "iPhone")</li>
+            <li><strong>Check multiple sources</strong> - sometimes the same product has different prices on different platforms</li>
+        </ul>
+    </div>
+
+    <div class="feature">
+        <h2>🔧 Technical Requirements</h2>
+        <p>This extension requires your Go backend server to be running on <code>http://localhost:8080</code>. Make sure to:</p>
+        <ol>
+            <li>Start your Go server: <code>go run main.go</code></li>
+            <li>Have Redis running for caching</li>
+            <li>Set up your SERP API key in the environment</li>
+        </ol>
+    </div>
+
+    <div class="feature">
+        <h2>📱 Features</h2>
+        <ul>
+            <li><strong>Smart Caching:</strong> Results are cached for 2 hours to provide instant responses</li>
+            <li><strong>Multi-Platform:</strong> Searches Google Shopping, Walmart, and eBay simultaneously</li>
+            <li><strong>Floating Button:</strong> Appears on e-commerce sites for quick price comparison</li>
+            <li><strong>Context Menu:</strong> Right-click on any text to compare prices</li>
+            <li><strong>Beautiful UI:</strong> Modern, responsive design that works on all screen sizes</li>
+        </ul>
+    </div>
+
+    <div class="highlight">
+        <h3>🎉 You're All Set!</h3>
+        <p>Your Price Comparison Tool is now ready to use. Start saving money on your next purchase!</p>
+        <p><strong>Note:</strong> You can close this tab and start using the extension immediately.</p>
+    </div>
+</body>
+</html>
